@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stadium Futsal: futsal de base de Osasco na Série A2 da FPFS</title>
+  <meta name="description" content="Resultados, tabela, artilharia e peneira do Stadium Futsal, clube de futsal de base de Osasco (SP). Sub-12, Sub-14, Sub-16 e Sub-18 na Série A2 da Federação Paulista de Futsal.">
+  <meta name="theme-color" content="#000000">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Stadium Futsal">
+  <meta property="og:description" content="Futsal de base de Osasco na Série A2 da Federação Paulista de Futsal.">
+  <meta property="og:image" content="assets/img/og.jpg">
+  <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/Anton-Regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="data/stadium.json" as="fetch" type="application/json" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/flag.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.13.0/lottie_light.min.js" integrity="sha384-Gr3FGWSrOz4fzm9bvrWwhuQH87JMUCLlOTaHhpddbnlHHWCZPxMeQ3KUPsomzIii" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <script type="module" src="assets/js/app.js"></script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="barra">
+    <a class="marca" href="#topo"><img src="assets/img/escudo-256.png" alt="" width="40" height="40"><span>Stadium Futsal</span></a>
+    <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Principal">
+      <ul>
+        <li><a href="#resultados">Resultados</a></li>
+        <li><a href="#artilharia">Artilharia</a></li>
+        <li><a href="#campanhas">Campanhas</a></li>
+        <li><a href="#clube">O clube</a></li>
+        <li><a href="#peneira">Peneira</a></li>
+      </ul>
+    </nav>
+    <a class="botao" href="#peneira">Quero jogar</a>
+  </header>
+
+  <main id="conteudo">
+    <section id="topo" class="campo-amarelo moldura" aria-labelledby="titulo">
+      <div class="abertura">
+        <div>
+          <h1 id="titulo"><span>Stadium</span> <span>Futsal</span></h1>
+          <p class="apoio">Futsal de base de Osasco. Sub-12, Sub-14, Sub-16 e Sub-18 na Série A2 da Federação Paulista.</p>
+          <div class="acoes">
+            <a class="botao" href="#peneira">Inscrever para a peneira</a>
+            <a class="link" href="#resultados">Ver resultados de 2026</a>
+          </div>
+        </div>
+        <div class="escudo" id="escudo">
+          <img src="assets/img/escudo-512.webp" alt="Escudo do Stadium Futsal: escudo amarelo e preto com um raio em forma de S e as letras FS" width="512" height="512" fetchpriority="high">
+          <div class="lottie" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="campo-preto moldura placar" aria-labelledby="rodada-titulo">
+      <div class="placar-topo">
+        <h2 id="rodada-titulo">Última rodada</h2>
+        <p id="rodada-info">As quatro categorias, uma atrás da outra, na mesma quadra.</p>
+      </div>
+      <ol class="placar-jogos" id="rodada-jogos">
+        <li class="carregando"><div class="lottie-bola" aria-hidden="true"></div><span>Carregando a súmula…</span></li>
+      </ol>
+    </section>
+
+    <section id="resultados" class="campo-amarelo moldura secao" aria-labelledby="resultados-titulo">
+      <div class="revela">
+        <h2 id="resultados-titulo">Resultados</h2>
+        <p class="corrido mt">Escolha a categoria e a temporada. Tabela, jogos e artilharia mudam juntos.</p>
+      </div>
+
+      <form class="controles" id="filtros" aria-controls="campanha artilharia-conteudo">
+        <fieldset class="grupo">
+          <legend>Categoria</legend>
+          <div class="opcoes categorias" id="op-cat"></div>
+        </fieldset>
+        <fieldset class="grupo">
+          <legend>Temporada</legend>
+          <div class="opcoes" id="op-ano"></div>
+        </fieldset>
+        <fieldset class="grupo">
+          <legend>Campeonato</legend>
+          <div class="opcoes" id="op-camp"></div>
+        </fieldset>
+      </form>
+
+      <div class="campanha" id="campanha" aria-live="polite">
+        <noscript><p>Ative o JavaScript para ver a tabela e os jogos, ou consulte a <a href="https://deveventos.admfutsal.com.br/">Súmula Online da FPFS</a>.</p></noscript>
+      </div>
+    </section>
+
+    <section id="artilharia" class="campo-preto moldura secao" aria-labelledby="artilharia-titulo">
+      <h2 id="artilharia-titulo" class="revela"><span>Artilharia</span></h2>
+      <div class="artilharia-grade" id="artilharia-conteudo" aria-live="polite"></div>
+      <div class="sempre">
+        <h3>Quem mais marcou desde 2024</h3>
+        <p class="nota mt-p">Soma de todos os campeonatos da FPFS, em qualquer categoria.</p>
+        <ol class="sempre-lista" id="sempre"></ol>
+      </div>
+    </section>
+
+    <section id="campanhas" class="campo-amarelo moldura secao" aria-labelledby="campanhas-titulo">
+      <h2 id="campanhas-titulo">Campanhas</h2>
+      <div class="copa-geral" id="copa-geral"></div>
+      <div class="temporadas" id="temporadas"></div>
+    </section>
+
+    <section id="clube" class="campo-preto moldura secao" aria-labelledby="clube-titulo">
+      <h2 id="clube-titulo">O clube</h2>
+      <div class="clube-grade">
+        <div class="clube-texto">
+          <p class="corrido">O Stadium Futsal forma jogadores em Osasco. Desde 2024 disputa os campeonatos da Federação Paulista de Futsal na Série A2, com quatro categorias de base.</p>
+          <p class="corrido">Aos sábados de rodada, o clube ocupa a quadra a tarde inteira: o Sub-18 abre, depois entram Sub-14, Sub-16 e Sub-12, com intervalo de pouco mais de uma hora entre os jogos.</p>
+          <figure class="quadra">
+            <svg viewBox="0 0 400 220" role="img" aria-labelledby="quadra-t">
+              <title id="quadra-t">Desenho de uma quadra de futsal com os horários de um sábado de rodada</title>
+              <rect x="6" y="6" width="388" height="208" fill="#1a1a1a"/>
+              <g fill="none" stroke="#ffeb00" stroke-width="4">
+                <rect x="20" y="20" width="360" height="180"/>
+                <line x1="200" y1="20" x2="200" y2="200"/>
+                <circle cx="200" cy="110" r="27"/>
+                <path d="M20 56 a54 54 0 0 1 54 54 a54 54 0 0 1 -54 54"/>
+                <path d="M380 56 a54 54 0 0 0 -54 54 a54 54 0 0 0 54 54"/>
+                <rect x="8" y="92" width="12" height="36"/>
+                <rect x="380" y="92" width="12" height="36"/>
+              </g>
+              <circle cx="200" cy="110" r="5" fill="#ffeb00"/>
+              <g font-family="Anton, Impact, sans-serif" font-size="17" fill="#ffffff">
+                <text x="96" y="62">14:30 SUB-18</text>
+                <text x="96" y="170">15:45 SUB-14</text>
+                <text x="222" y="62">17:00 SUB-16</text>
+                <text x="222" y="170">18:15 SUB-12</text>
+              </g>
+            </svg>
+            <figcaption class="nota">Horários de um sábado típico do Paulista A2, como aparecem nas súmulas da federação.</figcaption>
+          </figure>
+        </div>
+        <div>
+          <dl class="fatos" id="fatos"></dl>
+          <div class="contato" id="contato"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="peneira" class="campo-amarelo moldura secao" aria-labelledby="peneira-titulo">
+      <h2 id="peneira-titulo">Peneira</h2>
+      <div class="peneira-grade">
+        <div class="peneira-intro">
+          <p class="corrido">Quer jogar no Stadium? Deixe o contato do responsável e o clube avisa quando abrir a próxima avaliação da sua categoria.</p>
+          <p class="corrido">Quem preenche é o pai, a mãe ou o responsável legal. Pedimos só o necessário para chamar vocês.</p>
+          <ul>
+            <li>Atletas nascidos entre 2010 e 2017, para a temporada 2027</li>
+            <li>Nenhum dado é publicado no site</li>
+            <li>Você pode pedir a exclusão a qualquer momento</li>
+          </ul>
+        </div>
+        <div>
+          <form class="form" id="form-peneira" novalidate>
+            <div class="inteiro">
+              <label for="f-atleta">Nome do atleta</label>
+              <input id="f-atleta" name="atleta" type="text" autocomplete="off" maxlength="80" required>
+              <span class="erro" id="e-atleta" aria-live="polite"></span>
+            </div>
+            <div>
+              <label for="f-nasc">Ano de nascimento</label>
+              <select id="f-nasc" name="ano_nascimento" required aria-describedby="d-nasc"><option value="">Escolha</option></select>
+              <span class="dica" id="d-nasc">Categoria provável: escolha o ano</span>
+              <span class="erro" id="e-nasc" aria-live="polite"></span>
+            </div>
+            <div>
+              <label for="f-posicao">Posição</label>
+              <select id="f-posicao" name="posicao">
+                <option value="">Ainda não sei</option>
+                <option>Goleiro</option><option>Fixo</option><option>Ala</option><option>Pivô</option>
+              </select>
+            </div>
+            <div>
+              <label for="f-resp">Nome do responsável</label>
+              <input id="f-resp" name="responsavel" type="text" autocomplete="name" maxlength="80" required>
+              <span class="erro" id="e-resp" aria-live="polite"></span>
+            </div>
+            <div>
+              <label for="f-tel">WhatsApp do responsável</label>
+              <input id="f-tel" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(11) 91234-5678" maxlength="16" required>
+              <span class="erro" id="e-tel" aria-live="polite"></span>
+            </div>
+            <div class="inteiro">
+              <label for="f-obs">Algo que o clube deva saber? (opcional)</label>
+              <textarea id="f-obs" name="observacao" maxlength="400"></textarea>
+            </div>
+            <div class="pote" aria-hidden="true">
+              <label for="f-site">Não preencha</label>
+              <input id="f-site" name="site" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <div class="inteiro consent">
+              <input id="f-ok" name="consentimento" type="checkbox" required>
+              <label for="f-ok">Sou o responsável legal pelo atleta e autorizo o Stadium Futsal a usar estes dados só para contato sobre a peneira, conforme a <a class="link" href="privacidade.html">política de privacidade</a>.</label>
+              <span></span><span class="erro" id="e-ok" aria-live="polite"></span>
+            </div>
+            <div class="inteiro envio">
+              <button class="botao" type="submit">Enviar inscrição</button>
+              <span class="status" id="status" role="status"></span>
+            </div>
+          </form>
+          <div class="sucesso" id="sucesso" hidden tabindex="-1">
+            <div class="lottie-ok" aria-hidden="true"></div>
+            <div>
+              <h3>Inscrição recebida</h3>
+              <p>O clube chama no WhatsApp informado quando abrir a avaliação da categoria.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="campo-preto moldura rodape">
+    <div class="rodape-linhas">
+      <p class="fonte" id="fonte">Resultados, tabelas e artilharia: Súmula Online da Federação Paulista de Futsal.</p>
+      <ul>
+        <li><a class="link" href="#resultados">Resultados</a></li>
+        <li><a class="link" href="#peneira">Peneira</a></li>
+        <li><a class="link" href="privacidade.html">Privacidade</a></li>
+      </ul>
+    </div>
+    <p class="nome-gigante" aria-hidden="true">Stadium</p>
+    <p class="direitos">Stadium Futsal, Osasco (SP). Fotos de atletas publicadas com autorização. Fontes Anton e Fira Sans sob licença SIL OFL.</p>
+  </footer>
+</body>
+</html>

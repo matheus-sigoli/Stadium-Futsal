@@ -1,0 +1,2 @@
+Fotos dos atletas (geradas por scripts/fotos.mjs).
+So com autorizacao do responsavel (menor) ou do atleta (maior).

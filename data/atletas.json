@@ -1,0 +1,49 @@
+{
+  "_como_usar": "Chave = ID do atleta na FPFS (o 3º valor de cada artilheiro em stadium.json). 'nome' troca o nome exibido; 'foto' é o caminho da imagem a partir da raiz do site. Só publique foto com autorização escrita do responsável (atleta menor) ou do próprio atleta (maior de idade). Este arquivo é editado à mão ou pelo scripts/fotos.mjs; o sync da FPFS não mexe nele.",
+  "atletas": {
+    "159892": {
+      "nome": "Matheus Sigoli",
+      "foto": "assets/img/atletas/159892.webp"
+    },
+    "168108": {
+      "nome": "Breno Nascimento",
+      "foto": ""
+    },
+    "170930": {
+      "nome": "Bernardo Rodrigues",
+      "foto": ""
+    },
+    "176785": {
+      "nome": "Heitor Silva",
+      "foto": ""
+    },
+    "187906": {
+      "nome": "Kaíque Guerra",
+      "foto": ""
+    },
+    "190242": {
+      "nome": "Guilherme Afonso",
+      "foto": "assets/img/atletas/190242.webp"
+    },
+    "194242": {
+      "nome": "Pietro Martins",
+      "foto": "assets/img/atletas/194242.webp"
+    },
+    "194250": {
+      "nome": "Lucca Carneiro",
+      "foto": ""
+    },
+    "194306": {
+      "nome": "Matheus Ramos",
+      "foto": "assets/img/atletas/194306.webp"
+    },
+    "194372": {
+      "nome": "Dennys Santos",
+      "foto": ""
+    },
+    "194453": {
+      "nome": "Marcello Camargo",
+      "foto": "assets/img/atletas/194453.webp"
+    }
+  }
+}
