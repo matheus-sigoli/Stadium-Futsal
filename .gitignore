@@ -1,0 +1,7 @@
+node_modules/
+# fotos originais (as versões do site ficam em assets/img/atletas)
+Fotos/
+*.tmp
+.DS_Store
+Thumbs.db
+.vercel
